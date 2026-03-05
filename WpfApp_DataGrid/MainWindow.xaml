@@ -1,0 +1,51 @@
+﻿<Window x:Class="WpfApp_DataGrid.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:WpfApp_DataGrid"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="450" Width="800">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Заголовок -->
+        <TextBlock Text="Список сотрудников" 
+                   FontSize="16" 
+                   FontWeight="Bold" 
+                   Margin="10"/>
+
+        <!-- Адаптивный DataGrid -->
+        <DataGrid x:Name="EmployeesDataGrid" 
+                  Grid.Row="1"
+                  Margin="10"
+                  AutoGenerateColumns="False"
+                  CanUserAddRows="False"
+                  AlternatingRowBackground="LightGray"
+                  GridLinesVisibility="Horizontal"
+                  HorizontalScrollBarVisibility="Auto"
+                  VerticalScrollBarVisibility="Auto">
+
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="ID" 
+                                    Binding="{Binding Id}" 
+                                    Width="Auto"/>
+                <DataGridTextColumn Header="Имя" 
+                                    Binding="{Binding FirstName}" 
+                                    Width="*"/>
+                <DataGridTextColumn Header="Фамилия" 
+                                    Binding="{Binding LastName}" 
+                                    Width="*"/>
+                <DataGridTextColumn Header="Должность" 
+                                    Binding="{Binding Position}" 
+                                    Width="*"/>
+                <DataGridTextColumn Header="Зарплата" 
+                                    Binding="{Binding Salary, StringFormat={}{0:C}}" 
+                                    Width="Auto"/>
+            </DataGrid.Columns>
+        </DataGrid>
+    </Grid>
+</Window>
